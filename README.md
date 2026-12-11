@@ -92,7 +92,7 @@ Steam에서 "게임 파일 무결성 확인"을 하면 원래대로 돌아갑니
 
 ## 패치 파일 정보
 
-- `ChristmasTina_ko_v1.0.0.zip` — 2,215,845 bytes, CRC32 `188779F2`, MD5 `c46ff93b4b059feb64f089bc9780b9e5`
+- `ChristmasTina_ko_v1.0.0.zip` — 2,216,605 bytes, CRC32 `6FDE7406`, MD5 `7477141200dccc3783fd2059f1457205`
 
 ## 변경 기록
 
