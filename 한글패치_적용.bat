@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-title Christmas Tina 한글패치 v1.0.0
+title Christmas Tina 한글패치 v1.0.1
 cd /d "%~dp0"
 set "XD=%~dp0korean_patch\xdelta3.exe"
 set "T=%~dp0korean_patch"
@@ -9,7 +9,7 @@ set "ERR=0"
 set "DONE=0"
 set "SKIP=0"
 echo ================================================
-echo  Christmas Tina -泡沫冬景- 비공식 한국어 패치 v1.0.0
+echo  Christmas Tina -泡沫冬景- 비공식 한국어 패치 v1.0.1
 echo ================================================
 echo.
 if not exist "%XD%" (
@@ -28,7 +28,7 @@ if not errorlevel 1 (
   goto :end
 )
 echo 원본 파일을 확인하며 적용합니다. 큰 파일이 있어 1~2분쯤 걸립니다...
-for /f "usebackq tokens=1-4 delims=|" %%a in ("%T%\files.txt") do call :apply "%%a" %%b %%c %%d
+for /f "usebackq tokens=1-5 delims=|" %%a in ("%T%\files.txt") do call :apply "%%a" %%b %%c %%d %%e
 echo.
 echo 적용 !DONE!개, 이미 적용됨 !SKIP!개
 if "%ERR%"=="0" (
@@ -53,6 +53,12 @@ echo   %F%
 call :md5 "%F%"
 if /i "!H!"=="%3" (
   set /a SKIP+=1
+  exit /b
+)
+if not "%5"=="" if /i "!H!"=="%5" (
+  echo   [오류] %F% : 이전 버전 한글패치가 적용된 파일입니다.
+  echo          Steam에서 "게임 파일 무결성 확인"을 한 뒤 다시 실행해 주세요.
+  set "ERR=1"
   exit /b
 )
 if /i not "!H!"=="%2" (
